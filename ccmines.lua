@@ -1,10 +1,11 @@
 local custom = false
+local noquit = true
 while true do
     term.setBackgroundColor(colors.cyan)
     term.clear()
     term.setCursorPos(1,1)
     term.setTextColor(colors.black)
-    print("CCMines v1.0 | Made by Bennybest7")
+    print("CCMines v1.0.1 | Made by Bennybest7")
     paintutils.drawFilledBox(15,5,36,12,colors.white)
     term.setCursorPos(15,5)
     
@@ -39,7 +40,13 @@ while true do
             map_size_x = 51
             map_size_y = 16
             break
-        end   
+        end 
+    end  
+    if x == 36 and y == 5 then
+        map_size_x = 0
+        map_size_y = 0
+        noquit = false
+        break
     end
 end
 
@@ -274,7 +281,7 @@ function zeroSpread(size_x,size_y)
 end
 generate(map_size_x,map_size_y)
 --open a random spot
-while true do
+while noquit do
     rand_x = math.random(1,map_size_x)
     rand_y = math.random(1,map_size_y)
     if map[rand_y][rand_x].mine == 0 and map[rand_y][rand_x].neighbours == 0 then
@@ -289,7 +296,7 @@ zeroSpread(map_size_x,map_size_y)
 
 
 
-while true do
+while noquit do
     --local event,button,x,y = os.pullEvent("mouse_click")
     draw(map_size_x,map_size_y)
     if game == "over" then
@@ -382,4 +389,7 @@ while true do
     end
 end  
 
-
+term.setTextColor(colors.white)
+term.setBackgroundColor(colors.black)
+term.clear()
+term.setCursorPos(1,1)
