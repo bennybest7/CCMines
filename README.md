@@ -5,19 +5,20 @@ A version of Minesweeper for Computercraft.
 
 
 This is a full version of Minesweeper for ComputerCraft/CC:Tweaked.
-Current features include:
+# Current features include:
 - 3 difficulty options
 - Randomly placed mines
 - Win/lose detection
 
-Planned features:
+# Planned features:
 - Custom map size
 - Better mine spreading
 
-Controls:
+# Controls:
 - **Left mouse button:** uncover tile
 - **Right mouse button:** place/remove flag
 - **Middle mouse button:** uncover all surrounding tiles
 
-Install:
-- **run:** wget https://raw.githubusercontent.com/bennybest7/CCMines/refs/heads/main/ccmines.lua
+# Install:
+- **CraftOS:** `wget https://raw.githubusercontent.com/bennybest7/CCMines/refs/heads/main/ccmines.lua`
+- **BeeOS:** `beepkg install ccmines`
